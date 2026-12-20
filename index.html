@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ब्रह्मचर्य साधना - Brahmacharya Sadhana</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%2215%22 x=%2260%22 font-size=%2240%22>🙏</text></svg>" />
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --bg-card: #ffffff;
+      --bg-input: #ffffff;
+      --fg: #2d3436;
+      --fg-muted: #555555;
+      --fg-placeholder: #718096;
+      --border-color: #e2e8f0;
+      --accent: #ff6b35; /* saffron */
+      --gold: #ffd700;
+      --cream: #fff5e1;
+      --deep-blue: #2c3e50;
+      --peacock: #008080;
+      --soft-blue: #e8f0fe;
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --bg-card: #16213e;
+      --bg-input: #0f3460;
+      --fg: #f0f0f0;
+      --fg-muted: #cbd5e1;
+      --fg-placeholder: #94a3b8;
+      --border-color: #2a4a6e;
+      --accent: #ff6b35;
+      --gold: #ffd700;
+      --cream: #242238;
+      --deep-blue: #f0f0f0;
+      --peacock: #00a0a0;
+      --soft-blue: #2a4a6e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    body.modal-open {
+      overflow: hidden !important;
+      position: fixed;
+      width: 100%;
+    }
+    header {
+      background: linear-gradient(135deg, var(--deep-blue), var(--accent));
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+    }
+    .welcome-message {
+      background: var(--cream);
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem auto;
+      max-width: 800px;
+      line-height: 1.6;
+      color: var(--fg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .plans-section {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem 4rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--deep-blue);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .plan-card {
+      background: var(--bg-card);
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--border-color);
+      color: var(--fg);
+    }
+    .plan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+    .plan-card h3 {
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      word-break: break-word;
+    }
+    .plan-card p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+    .plan-card .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+    .plan-card .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
+    }
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--deep-blue);
+      border: 1px solid var(--accent);
+    }
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Modal Overlay with independent scrolling */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+      padding: 1rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .modal-content {
+      background: var(--bg-card);
+      color: var(--fg);
+      padding: 1.75rem;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      animation: popIn 0.25s ease;
+      position: relative;
+      margin: auto;
+      border: 1px solid var(--border-color);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-content h2 {
+      margin-bottom: 1.25rem;
+      color: var(--deep-blue);
+      text-align: center;
+      font-size: 1.4rem;
+    }
+    .modal-content .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .modal-content label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+      font-size: 0.95rem;
+    }
+    .modal-content input,
+    .modal-content textarea,
+    .modal-content select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.25rem;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: var(--bg-input);
+      color: var(--fg);
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+    .modal-content input::placeholder,
+    .modal-content textarea::placeholder {
+      color: var(--fg-placeholder);
+      opacity: 1;
+    }
+    .modal-content input:focus,
+    .modal-content textarea:focus,
+    .modal-content select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .modal-content .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Rule Card */
+    .rule-card {
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 0.85rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      color: var(--fg);
+    }
+    .rule-card.clickable {
+      cursor: pointer;
+    }
+    .rule-card.clickable:hover {
+      border-color: var(--accent);
+    }
+    .rule-card.checked {
+      border-color: var(--accent);
+      background: rgba(255, 107, 53, 0.12);
+    }
+    .rule-card.disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: var(--cream);
+    }
+    .rule-checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid var(--deep-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      background: var(--bg-input);
+      color: transparent;
+      transition: all 0.2s;
+    }
+    .rule-checkbox.checked {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .rule-info {
+      flex: 1;
+      margin-left: 1rem;
+    }
+    .rule-info strong {
+      color: var(--deep-blue);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1.05rem;
+    }
+    .rule-info p {
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Day navigator bar */
+    .day-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      background: var(--cream);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+    .day-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cream);
+      color: var(--deep-blue);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      text-align: center;
+      max-width: 90%;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--cream);
+      border-radius: 15px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--deep-blue);
+      margin-top: 2rem;
+      border: 2px dashed var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .header-container { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .hero-title { font-size: 2.2rem; }
+      .modal-content { padding: 1.25rem; width: 95%; max-height: 94dvh; }
+      .rule-card { padding: 0.9rem; }
+      .rule-info strong { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">🙏 <span id="headerBrand">ब्रह्मचर्य साधना</span></div>
+      <div class="header-actions">
+        <!-- Translator Button -->
+        <button id="transBtn" class="btn btn-secondary btn-sm" aria-label="Translate Website">
+          🌐 <span id="transBtnText">Translator · English</span>
+        </button>
+        <!-- Theme Toggle Button -->
+        <button id="themeBtn" class="btn btn-secondary btn-sm" aria-label="Toggle Theme">
+          🌙 <span id="themeBtnText">डार्क मोड</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+    <div class="hero">
+      <h1 class="hero-title" id="heroGreeting">🙏 राधे राधे</h1>
+      <p class="hero-subtitle" id="heroWelcome">ब्रह्मचर्य साधना में आपका स्वागत है</p>
+      <div class="welcome-message" id="welcomeMsg">
+        स्वागत है ब्रह्मचर्य साधना में। अपनी आध्यात्मिक यात्रा शुरू करें, प्रतिदिन अपने पांचों नियमों का पालन करें और आत्मचिंतन के माध्यम से सुदृढ़ बनें।
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <button id="createPlanBtn" class="btn btn-primary">
+        🌹 <span id="createPlanBtnText">नई योजना बनाएँ</span>
+      </button>
+    </div>
+
+    <section class="plans-section">
+      <h2 class="section-title" id="myPlansTitle">📋 मेरी साधना योजनाएँ</h2>
+      <div id="plansGrid" class="empty-state">
+        <div style="font-size:3rem; margin-bottom:1rem;">📿</div>
+        <h3 style="margin:0.75rem 0; color:var(--deep-blue);" id="noPlansTitle">नहीं कोई योजना बची</h3>
+        <p style="margin:0 auto; color:var(--fg-muted); max-width:420px;" id="noPlansDesc">अपनी पहली साधना योजना बनाने के लिए ऊपर दिए गए 'नई योजना बनाएँ' बटन पर क्लिक करें।</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Plan Creation Modal -->
+  <div id="planModal" class="modal-overlay" style="display:none;" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">नई योजना बनाएँ</h2>
+      <div class="form-group">
+        <label for="planName" id="planNameLabel">योजना का नाम</label>
+        <input type="text" id="planName" placeholder="जैसे: 30 दिवसीय ब्रह्मचर्य संकल्प" />
+      </div>
+      <div class="form-group">
+        <label for="totalDays" id="totalDaysLabel">कुल दिन (1 से 1,00,00,000 दिन)</label>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <input type="number" id="totalDays" min="1" max="10000000" value="30" style="width:160px;" />
+          <span style="font-size:0.85rem; color:var(--fg-muted);" id="daysHint">(जैसे 30, 100, 365, 5000, 10000, 10000000)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="startDate" id="startDateLabel">शुरुआत की तारीख</label>
+        <input type="date" id="startDate" />
+      </div>
+      <div class="form-group">
+        <label id="endDateLabel">समाप्ति की तारीख (स्वचालित गणना)</label>
+        <input type="text" id="endDateDisplay" readonly style="opacity:0.85; font-weight:500;" />
+      </div>
+      <div class="btn-group">
+        <button id="cancelPlanBtn" class="btn btn-secondary btn-sm">रद्द करें</button>
+        <button id="savePlanBtn" class="btn btn-primary btn-sm">योजना बनाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Modal -->
+  <div id="renameModal" class="modal-overlay" style="display:none;" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+      <h2 id="renameTitle">योजना का नाम बदलें</h2>
+      <div class="form-group">
+        <label for="renameInput" id="renameInputLabel">नया योजना नाम</label>
+        <input type="text" id="renameInput" placeholder="नया नाम दर्ज करें" />
+      </div>
+      <div class="btn-group">
+        <button id="cancelRenameBtn" class="btn btn-secondary btn-sm">रद्द करें</button>
+        <button id="saveRenameBtn" class="btn btn-primary btn-sm">नाम सेव करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-overlay" style="display:none;" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" style="max-width:420px; text-align:center;">
+      <h2 id="deleteTitle" style="color:#e53e3e;">योजना हटाएँ</h2>
+      <p id="deleteMsg" style="margin-bottom:1.5rem; font-size:1.05rem; color:var(--fg); line-height:1.5;"></p>
+      <div class="btn-group" style="justify-content:center;">
+        <button id="cancelDeleteBtn" class="btn btn-secondary btn-sm">रद्द करें</button>
+        <button id="confirmDeleteBtn" class="btn btn-sm" style="background:#e53e3e; color:#ffffff; border-radius:50px;">हाँ, हटाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Checklist Modal -->
+  <div id="checklistModal" class="modal-overlay" style="display:none;" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checklistTitle" style="max-width:700px; padding:2rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; position:sticky; top:0; background:var(--bg-card); padding-bottom:0.75rem; z-index:10; border-bottom:1px solid var(--border-color);">
+        <div>
+          <h2 id="checklistTitle" style="margin:0 0 0.25rem 0; color:var(--deep-blue); font-size:1.35rem; text-align:left;">दैनिक जांच</h2>
+          <div id="selectedDateDisplay" style="font-size:0.9rem; color:var(--accent); font-weight:600;"></div>
+        </div>
+        <button id="closeChecklistBtn" style="background:none; border:none; font-size:1.8rem; cursor:pointer; color:var(--fg); padding:0 0.5rem;" aria-label="Close">×</button>
+      </div>
+
+      <!-- Day Navigation Bar (Supports up to 1 Crore Days without freezing) -->
+      <div class="day-nav-bar">
+        <div class="day-nav-controls">
+          <button id="prevDayBtn" class="btn btn-secondary btn-sm">◀ <span id="prevDayText">पिछला दिन</span></button>
+          <button id="todayBtn" class="btn btn-secondary btn-sm">🎯 <span id="todayBtnText">आज की साधना</span></button>
+          <button id="nextDayBtn" class="btn btn-secondary btn-sm"><span id="nextDayText">अगला दिन</span> ▶</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <label for="jumpDateInput" style="font-size:0.85rem; margin:0; color:var(--deep-blue); font-weight:600;" id="jumpDateLabel">तारीख चुनें:</label>
+          <input type="date" id="jumpDateInput" style="padding:0.35rem 0.5rem; font-size:0.85rem; width:auto; border-radius:6px;" />
+        </div>
+      </div>
+
+      <!-- Lock status banner -->
+      <div id="lockStatusBanner" style="display:none; background:#fff3cd; color:#856404; padding:0.75rem 1rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem; text-align:center; border:1px solid #ffeeba;">
+        <span id="lockStatusText">यह दिन अभी शुरू नहीं हुआ है।</span>
+      </div>
+
+      <!-- 5 Rules Container -->
+      <div id="rulesContainer"></div>
+
+      <!-- Journal Reflection -->
+      <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
+        <label for="journalInput" style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--deep-blue);" id="journalLabel">आज का आत्मचिंतन</label>
+        <textarea id="journalInput" rows="3" placeholder="अपने अनुभव यहाँ लिखें..."></textarea>
+        <div style="margin-top:0.75rem; display:flex; gap:0.4rem; flex-wrap:wrap;" id="journalPrompts"></div>
+        <div style="margin-top:1rem; text-align:right;">
+          <button id="saveJournalBtn" class="btn btn-primary btn-sm">💾 <span id="saveJournalBtnText">आत्मचिंतन सेव करें</span></button>
+        </div>
+      </div>
+
+      <!-- Progress Stats -->
+      <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-color);">
+        <div style="display:flex; justify-content:space-between; color:var(--fg-muted); font-size:0.85rem; margin-bottom:0.5rem;">
+          <span id="progressText">0 / 0 दिन पूर्ण</span>
+          <span id="percentageText">0%</span>
+        </div>
+        <div style="width:100%; height:8px; background:var(--border-color); border-radius:4px; overflow:hidden;">
+          <div id="progressFill" style="height:100%; background:linear-gradient(90deg, var(--accent), var(--gold)); width:0%; transition:width 0.3s ease;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">सेव किया गया</div>
+
+  <script>
+    // ====== Translation Dictionary ======
+    const i18n = {
+      hi: {
+        brand: 'ब्रह्मचर्य साधना',
+        translatorBtn: 'Translator · English',
+        dark: 'डार्क मोड',
+        light: 'लाइट मोड',
+        greeting: '🙏 राधे राधे',
+        welcomeSubtitle: 'ब्रह्मचर्य साधना में आपका स्वागत है',
+        welcomeMsg: 'स्वागत है ब्रह्मचर्य साधना में। अपनी आध्यात्मिक यात्रा शुरू करें, प्रतिदिन अपने पांचों नियमों का पालन करें और आत्मचिंतन के माध्यम से सुदृढ़ बनें।',
+        createPlanBtn: 'नई योजना बनाएँ',
+        myPlansTitle: '📋 मेरी साधना योजनाएँ',
+        noPlansTitle: 'नहीं कोई योजना बची',
+        noPlansDesc: 'अपनी पहली साधना योजना बनाने के लिए ऊपर दिए गए \'नई योजना बनाएँ\' बटन पर क्लिक करें।',
+        modalCreateTitle: 'नई योजना बनाएँ',
+        planNameLabel: 'योजना का नाम',
+        planNamePlaceholder: 'जैसे: 30 दिवसीय ब्रह्मचर्य संकल्प',
+        totalDaysLabel: 'कुल दिन (1 से 1,00,00,000 दिन)',
+        daysHint: '(जैसे 30, 100, 365, 5000, 10000, 10000000)',
+        startDateLabel: 'शुरुआत की तारीख',
+        endDateLabel: 'समाप्ति की तारीख (स्वचालित गणना)',
+        btnCancel: 'रद्द करें',
+        btnCreate: 'योजना बनाएँ',
+        modalRenameTitle: 'योजना का नाम बदलें',
+        renameInputLabel: 'नया योजना नाम',
+        renameInputPlaceholder: 'नया नाम दर्ज करें',
+        btnSaveName: 'नाम सेव करें',
+        modalDeleteTitle: 'योजना हटाएँ',
+        btnConfirmDelete: 'हाँ, हटाएँ',
+        deleteMsg: (name) => `क्या आप योजना <strong>"${name}"</strong> को हटाना चाहते हैं? यह क्रिया वापस नहीं ली जा सकती।`,
+        checklistModalTitle: 'दैनिक जांच',
+        prevDay: 'पिछला दिन',
+        todayBtn: 'आज की साधना',
+        nextDay: 'अगला दिन',
+        jumpDateLabel: 'तारीख चुनें:',
+        dayBadgeToday: '(आज का दिन)',
+        dayBadgePast: '(पिछला दिन - संपादन योग्य)',
+        dayBadgeFuture: '(आगामी दिन - लॉक)',
+        dayLabel: (n) => `दिन ${n}`,
+        lockedFuture: 'यह दिन अभी शुरू नहीं हुआ है। भविष्य के दिनों के नियम लॉक हैं।',
+        lockedPreStart: (date) => `यह योजना अभी शुरू नहीं हुई है। शुरुआत: ${date}`,
+        journalLabel: 'आज का आत्मचिंतन',
+        journalPlaceholder: 'अपने अनुभव यहाँ लिखें...',
+        saveJournalBtn: 'आत्मचिंतन सेव करें',
+        prompts: [
+          'आज मैंने क्या सीखा?',
+          'मेरा ध्यान कब भटका?',
+          'कल मैं क्या बेहतर कर सकता हूँ?'
+        ],
+        progressText: (comp, tot) => `${comp} / ${tot} दिन पूर्ण`,
+        completedBadge: 'शुभकामनाएँ! साधना योजना पूरी हो गई। 🙏',
+        btnOpen: '📖 खोलें',
+        btnRename: '✏️ नाम बदलें',
+        btnDelete: '🗑️ हटाएँ',
+        daysDuration: (d) => `${d} दिन का अभ्यास`,
+        cardDates: (start, end) => `📅 ${start} से ${end}`,
+        cardStats: (comp, part, tot, pct) => `${comp} पूर्ण ${part > 0 ? `· ${part} आंशिक` : ''} · ${tot} कुल (${pct}%)`,
+        toastSaved: 'सेव किया गया! 🙏',
+        toastNewDay: 'नया दिन शुरू हो गया है। 🙏',
+        toastPlanCreated: 'योजना सफलतापूर्वक बनाई गई! 🙏',
+        toastNameChanged: 'योजना का नाम बदल दिया गया!',
+        toastPlanDeleted: 'योजना हटा दी गई',
+        toastJournalSaved: 'आत्मचिंतन सफलतापूर्वक सेव किया गया! 📝',
+        toastTodayJump: 'आज की साधना पर आ गए',
+        alertEmptyName: 'कृपया योजना का नाम दर्ज करें',
+        alertValidDays: 'कृपया 1 से 1,00,00,000 के बीच वैध संख्या में दिन दर्ज करें',
+        alertValidDate: 'कृपया शुरुआत की तारीख चुनें',
+        alertDateRange: (s, e) => `कृपया ${s} और ${e} के बीच की तारीख चुनें।`,
+        alertFutureLock: 'यह दिन अभी शुरू नहीं हुआ है।',
+        rules: [
+          { id: 'indriya-nigrah', label: '1. इंद्रिय निग्रह', desc: 'मन और इंद्रियों पर ध्यान देना। मनोरंजन और स्क्रीन समय में संतुलन रखना।' },
+          { id: 'dridh-nirnay', label: '2. दृढ़ निश्चय', desc: 'सुबह अपने तीन मुख्य लक्ष्य लिखना और उन पर काम करना।' },
+          { id: 'satyam', label: '3. सत्य', desc: 'पढ़ाई और व्यवहार में ईमानदारी रखना तथा अपने वचनों का सम्मान करना।' },
+          { id: 'tapasya', label: '4. तपस्या', desc: 'पर्याप्त नींद, संतुलित भोजन, नियमित व्यायाम और व्यावहारिक दिनचर्या अपनाना।' },
+          { id: 'atm-jnan', label: '5. आत्मज्ञान', desc: '10–15 मिनट आत्मचिंतन या ध्यान करना और अपने अनुभव लिखना।' }
+        ]
+      },
+      en: {
+        brand: 'Brahmacharya Sadhana',
+        translatorBtn: 'Translator · हिंदी',
+        dark: 'Dark Mode',
+        light: 'Light Mode',
+        greeting: '🙏 Radhe Radhe',
+        welcomeSubtitle: 'Welcome to Brahmacharya Sadhana',
+        welcomeMsg: 'Welcome to Brahmacharya Sadhana. Embark on your spiritual journey, adhere to the five daily disciplines, and grow in inner strength through mindful reflection.',
+        createPlanBtn: 'Create New Plan',
+        myPlansTitle: '📋 My Sadhana Plans',
+        noPlansTitle: 'No Plans Yet',
+        noPlansDesc: 'Click the \'Create New Plan\' button above to begin your spiritual discipline plan.',
+        modalCreateTitle: 'Create New Plan',
+        planNameLabel: 'Plan Name',
+        planNamePlaceholder: 'e.g., 30 Days Brahmacharya Vow',
+        totalDaysLabel: 'Total Days (1 to 10,000,000 days)',
+        daysHint: '(e.g., 30, 100, 365, 5000, 10000, 10000000)',
+        startDateLabel: 'Start Date',
+        endDateLabel: 'End Date (Auto-calculated)',
+        btnCancel: 'Cancel',
+        btnCreate: 'Create Plan',
+        modalRenameTitle: 'Rename Plan',
+        renameInputLabel: 'New Plan Name',
+        renameInputPlaceholder: 'Enter new name',
+        btnSaveName: 'Save Name',
+        modalDeleteTitle: 'Delete Plan',
+        btnConfirmDelete: 'Yes, Delete',
+        deleteMsg: (name) => `Are you sure you want to delete the plan <strong>"${name}"</strong>? This action cannot be undone.`,
+        checklistModalTitle: 'Daily Checklist',
+        prevDay: 'Previous Day',
+        todayBtn: 'Today\'s Sadhana',
+        nextDay: 'Next Day',
+        jumpDateLabel: 'Select Date:',
+        dayBadgeToday: '(Today)',
+        dayBadgePast: '(Past Day - Editable)',
+        dayBadgeFuture: '(Future Day - Locked)',
+        dayLabel: (n) => `Day ${n}`,
+        lockedFuture: 'This day has not started yet. Future days are locked.',
+        lockedPreStart: (date) => `This plan has not started yet. Start date: ${date}`,
+        journalLabel: 'Today\'s Reflection',
+        journalPlaceholder: 'Write your thoughts and experiences here...',
+        saveJournalBtn: 'Save Reflection',
+        prompts: [
+          'What did I learn today?',
+          'When was my focus distracted?',
+          'How can I improve tomorrow?'
+        ],
+        progressText: (comp, tot) => `${comp} / ${tot} days completed`,
+        completedBadge: 'Congratulations! Sadhana plan completed. 🙏',
+        btnOpen: '📖 Open',
+        btnRename: '✏️ Rename',
+        btnDelete: '🗑️ Delete',
+        daysDuration: (d) => `${d} Days Practice`,
+        cardDates: (start, end) => `📅 From ${start} to ${end}`,
+        cardStats: (comp, part, tot, pct) => `${comp} Completed ${part > 0 ? `· ${part} Partial` : ''} · ${tot} Total (${pct}%)`,
+        toastSaved: 'Saved! 🙏',
+        toastNewDay: 'A new day has started. 🙏',
+        toastPlanCreated: 'Plan created successfully! 🙏',
+        toastNameChanged: 'Plan name updated!',
+        toastPlanDeleted: 'Plan deleted',
+        toastJournalSaved: 'Reflection saved successfully! 📝',
+        toastTodayJump: 'Returned to today\'s sadhana',
+        alertEmptyName: 'Please enter a plan name',
+        alertValidDays: 'Please enter a valid number of days between 1 and 10,000,000',
+        alertValidDate: 'Please select a start date',
+        alertDateRange: (s, e) => `Please select a date between ${s} and ${e}.`,
+        alertFutureLock: 'This day has not started yet.',
+        rules: [
+          { id: 'indriya-nigrah', label: '1. Self-restraint', desc: 'Mind and sense control. Maintaining balance in entertainment and screen time.' },
+          { id: 'dridh-nirnay', label: '2. Determination', desc: 'Writing down three primary goals each morning and diligently working on them.' },
+          { id: 'satyam', label: '3. Truthfulness', desc: 'Honesty in work, study, speech, and conduct, honoring all commitments.' },
+          { id: 'tapasya', label: '4. Self-discipline', desc: 'Adequate sleep, balanced diet, regular exercise, and a wholesome daily routine.' },
+          { id: 'atm-jnan', label: '5. Self-awareness', desc: '10–15 minutes of introspection, meditation, and recording experiences.' }
+        ]
+      }
+    };
+
+    // ====== State ======
+    let currentLang = localStorage.getItem('bsm_lang') || 'hi';
+    let plans = JSON.parse(localStorage.getItem('bsm_plans')) || [];
+    let currentPlanId = null;
+    let selectedDateStr = '';
+    let planIdToRename = null;
+    let planIdToDelete = null;
+    let scrollPosition = 0;
+    let lastCheckedDate = getLocalDateStr();
+
+    // ====== Date Helpers (Optimized for up to 1 Crore Days) ======
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${dd}`;
+    }
+
+    function addDays(dateStr, days) {
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const d = new Date(year, month - 1, day);
+      d.setDate(d.getDate() + Number(days));
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${dd}`;
+    }
+
+    function diffDays(dateStr1, dateStr2) {
+      const [y1, m1, d1] = dateStr1.split('-').map(Number);
+      const [y2, m2, d2] = dateStr2.split('-').map(Number);
+      const dt1 = new Date(y1, m1 - 1, d1);
+      const dt2 = new Date(y2, m2 - 1, d2);
+      return Math.round((dt2 - dt1) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const locale = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+      return dateObj.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function t() {
+      return i18n[currentLang] || i18n.hi;
+    }
+
+    // ====== Data Migration & Persistence ======
+    function migratePlans() {
+      let changed = false;
+      plans = plans.map(plan => {
+        if (Array.isArray(plan.checklist)) {
+          changed = true;
+          const newChecklist = {};
+          const newJournal = {};
+          plan.checklist.forEach((dayRulesArray, idx) => {
+            const dStr = addDays(plan.start_date, idx);
+            newChecklist[dStr] = {};
+            i18n.hi.rules.forEach((rule, rIdx) => {
+              newChecklist[dStr][rule.id] = dayRulesArray[rIdx]?.checked || false;
+            });
+          });
+          if (Array.isArray(plan.journal)) {
+            plan.journal.forEach((jText, idx) => {
+              if (jText) {
+                const dStr = addDays(plan.start_date, idx);
+                newJournal[dStr] = jText;
+              }
+            });
+          }
+          plan.checklist = newChecklist;
+          plan.journal = newJournal;
+        }
+        if (!plan.checklist) plan.checklist = {};
+        if (!plan.journal) plan.journal = {};
+        return plan;
+      });
+      if (changed) savePlans();
+    }
+    migratePlans();
+
+    function savePlans() {
+      localStorage.setItem('bsm_plans', JSON.stringify(plans));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    // ====== Modal Helpers with Background Scroll Locking ======
+    function openModal(modalEl) {
+      scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+      document.body.style.top = `-${scrollPosition}px`;
+      document.body.classList.add('modal-open');
+      modalEl.style.display = 'flex';
+      modalEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(modalEl) {
+      modalEl.style.display = 'none';
+      modalEl.setAttribute('aria-hidden', 'true');
+      const anyOpen = document.querySelectorAll('.modal-overlay[aria-hidden="false"]').length > 0;
+      if (!anyOpen) {
+        document.body.classList.remove('modal-open');
+        document.body.style.top = '';
+        window.scrollTo(0, scrollPosition);
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['planModal', 'renameModal', 'deleteModal', 'checklistModal'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.style.display === 'flex') {
+            if (id === 'checklistModal') autoSaveCurrentJournal();
+            closeModal(el);
+          }
+        });
+      }
+    });
+
+    // ====== Language Translation Updater ======
+    function updateLanguageUI() {
+      document.documentElement.lang = currentLang;
+      const dict = t();
+
+      // Header
+      document.getElementById('headerBrand').textContent = dict.brand;
+      document.getElementById('transBtnText').textContent = dict.translatorBtn;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeBtnText').textContent = isDark ? dict.light : dict.dark;
+
+      // Hero
+      document.getElementById('heroGreeting').textContent = dict.greeting;
+      document.getElementById('heroWelcome').textContent = dict.welcomeSubtitle;
+      document.getElementById('welcomeMsg').textContent = dict.welcomeMsg;
+      document.getElementById('createPlanBtnText').textContent = dict.createPlanBtn;
+
+      // Plans section
+      document.getElementById('myPlansTitle').textContent = dict.myPlansTitle;
+      document.getElementById('noPlansTitle').textContent = dict.noPlansTitle;
+      document.getElementById('noPlansDesc').textContent = dict.noPlansDesc;
+
+      // Plan modal
+      document.getElementById('modalTitle').textContent = dict.modalCreateTitle;
+      document.getElementById('planNameLabel').textContent = dict.planNameLabel;
+      document.getElementById('planName').placeholder = dict.planNamePlaceholder;
+      document.getElementById('totalDaysLabel').textContent = dict.totalDaysLabel;
+      document.getElementById('daysHint').textContent = dict.daysHint;
+      document.getElementById('startDateLabel').textContent = dict.startDateLabel;
+      document.getElementById('endDateLabel').textContent = dict.endDateLabel;
+      document.getElementById('cancelPlanBtn').textContent = dict.btnCancel;
+      document.getElementById('savePlanBtn').textContent = dict.btnCreate;
+
+      // Rename modal
+      document.getElementById('renameTitle').textContent = dict.modalRenameTitle;
+      document.getElementById('renameInputLabel').textContent = dict.renameInputLabel;
+      document.getElementById('renameInput').placeholder = dict.renameInputPlaceholder;
+      document.getElementById('cancelRenameBtn').textContent = dict.btnCancel;
+      document.getElementById('saveRenameBtn').textContent = dict.btnSaveName;
+
+      // Delete modal
+      document.getElementById('deleteTitle').textContent = dict.modalDeleteTitle;
+      document.getElementById('cancelDeleteBtn').textContent = dict.btnCancel;
+      document.getElementById('confirmDeleteBtn').textContent = dict.btnConfirmDelete;
+
+      // Checklist modal
+      document.getElementById('prevDayText').textContent = dict.prevDay;
+      document.getElementById('todayBtnText').textContent = dict.todayBtn;
+      document.getElementById('nextDayText').textContent = dict.nextDay;
+      document.getElementById('jumpDateLabel').textContent = dict.jumpDateLabel;
+      document.getElementById('journalLabel').textContent = dict.journalLabel;
+      document.getElementById('journalInput').placeholder = dict.journalPlaceholder;
+      document.getElementById('saveJournalBtnText').textContent = dict.saveJournalBtn;
+
+      updateEndDateDisplay();
+      renderPlans();
+      if (currentPlanId) {
+        const plan = plans.find(p => p.id === currentPlanId);
+        if (plan) renderChecklistUI(plan);
+      }
+    }
+
+    document.getElementById('transBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      localStorage.setItem('bsm_lang', currentLang);
+      updateLanguageUI();
+      showToast(currentLang === 'hi' ? 'भाषा: हिंदी' : 'Language: English');
+    });
+
+    // ====== Midnight Rollover ======
+    function checkMidnightRollover() {
+      const todayStr = getLocalDateStr();
+      if (todayStr !== lastCheckedDate) {
+        lastCheckedDate = todayStr;
+        if (currentPlanId) {
+          const plan = plans.find(p => p.id === currentPlanId);
+          if (plan) {
+            const start = plan.start_date;
+            const end = addDays(plan.start_date, plan.total_days - 1);
+            if (todayStr >= start && todayStr <= end) {
+              autoSaveCurrentJournal();
+              selectedDateStr = todayStr;
+              renderChecklistUI(plan);
+              showToast(t().toastNewDay);
+            }
+          }
+        }
+        renderPlans();
+      }
+    }
+
+    window.addEventListener('focus', checkMidnightRollover);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkMidnightRollover();
+    });
+    setInterval(checkMidnightRollover, 60000);
+
+    // ====== Plan List Rendering ======
+    function renderPlans() {
+      checkMidnightRollover();
+      const grid = document.getElementById('plansGrid');
+      const dict = t();
+      grid.innerHTML = '';
+
+      if (!plans || plans.length === 0) {
+        grid.innerHTML = `
+          <div style="font-size:3rem; margin-bottom:1rem;">📿</div>
+          <h3 style="margin:0.75rem 0; color:var(--deep-blue);">${dict.noPlansTitle}</h3>
+          <p style="margin:0 auto; color:var(--fg-muted); max-width:420px;">${dict.noPlansDesc}</p>
+        `;
+        grid.className = 'empty-state';
+        return;
+      }
+
+      grid.className = '';
+      grid.style.cssText = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; margin-top:2rem;';
+
+      plans.forEach(plan => {
+        const total = plan.total_days;
+        const start = plan.start_date;
+        const end = addDays(start, total - 1);
+
+        // Count completed & partial days from date-keyed records
+        let completedCount = 0;
+        let partialCount = 0;
+        const checklist = plan.checklist || {};
+        const recordedDates = Object.keys(checklist);
+
+        recordedDates.forEach(dStr => {
+          const dayObj = checklist[dStr];
+          if (dayObj) {
+            const rulesArr = dict.rules.map(r => Boolean(dayObj[r.id]));
+            const allChecked = rulesArr.length === 5 && rulesArr.every(Boolean);
+            const anyChecked = rulesArr.some(Boolean);
+            if (allChecked) completedCount++;
+            else if (anyChecked) partialCount++;
+          }
+        });
+
+        const percentage = total > 0 ? Math.min(100, Math.round((completedCount / total) * 100)) : 0;
+        const isCompleted = completedCount >= total;
+
+        const card = document.createElement('div');
+        card.className = 'plan-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem; gap:0.5rem;">
+            <h3 style="font-size:1.25rem;">${escapeHtml(plan.name)}</h3>
+            <span style="font-size:0.8rem; background:var(--cream); padding:0.25rem 0.6rem; border-radius:20px; color:var(--accent); font-weight:600; border:1px solid var(--accent); white-space:nowrap;">
+              ${dict.daysDuration(total.toLocaleString(currentLang === 'hi' ? 'hi-IN' : 'en-US'))}
+            </span>
+          </div>
+          <p>
+            ${dict.cardDates(formatDate(start), formatDate(end))}
+          </p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${percentage}%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--fg-muted); font-size:0.85rem; margin-bottom:0.75rem;">
+            <span>${dict.cardStats(completedCount, partialCount, total, percentage)}</span>
+          </div>
+          ${isCompleted ? `
+            <div style="background:rgba(255,107,53,0.12); border:1px solid var(--accent); border-radius:8px; padding:0.6rem; text-align:center; margin-bottom:0.85rem;">
+              <p style="color:var(--accent); font-style:italic; margin:0; font-size:0.9rem;"><strong>${dict.completedBadge}</strong></p>
+            </div>
+          ` : ''}
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem;">
+            <button class="btn btn-primary btn-sm" onclick="window.openChecklist('${plan.id}')" style="flex:1; min-width:80px;">${dict.btnOpen}</button>
+            <button class="btn btn-secondary btn-sm" onclick="window.promptRename('${plan.id}')" style="flex:1; min-width:80px;">${dict.btnRename}</button>
+            <button class="btn btn-secondary btn-sm" onclick="window.promptDelete('${plan.id}')" style="flex:1; min-width:80px; border-color:#e53e3e; color:#e53e3e;">${dict.btnDelete}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ====== Plan Creation ======
+    const planModal = document.getElementById('planModal');
+    const totalDaysInput = document.getElementById('totalDays');
+    const startDateInput = document.getElementById('startDate');
+    const endDateDisplay = document.getElementById('endDateDisplay');
+
+    function updateEndDateDisplay() {
+      const days = parseInt(totalDaysInput.value) || 1;
+      const start = startDateInput.value;
+      if (start && days > 0) {
+        const end = addDays(start, days - 1);
+        endDateDisplay.value = formatDate(end);
+      } else {
+        endDateDisplay.value = '';
+      }
+    }
+
+    totalDaysInput.addEventListener('input', updateEndDateDisplay);
+    startDateInput.addEventListener('change', updateEndDateDisplay);
+
+    document.getElementById('createPlanBtn').addEventListener('click', () => {
+      openModal(planModal);
+      document.getElementById('planName').value = '';
+      totalDaysInput.value = '30';
+      startDateInput.value = getLocalDateStr();
+      updateEndDateDisplay();
+      document.getElementById('planName').focus();
+    });
+
+    document.getElementById('cancelPlanBtn').addEventListener('click', () => closeModal(planModal));
+    planModal.addEventListener('click', (e) => { if (e.target === planModal) closeModal(planModal); });
+
+    document.getElementById('savePlanBtn').addEventListener('click', () => {
+      const dict = t();
+      const name = document.getElementById('planName').value.trim();
+      const days = parseInt(totalDaysInput.value);
+      const date = startDateInput.value;
+
+      if (!name) { alert(dict.alertEmptyName); return; }
+      if (!days || isNaN(days) || days <= 0 || days > 10000000) { alert(dict.alertValidDays); return; }
+      if (!date) { alert(dict.alertValidDate); return; }
+
+      const btn = document.getElementById('savePlanBtn');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const newPlan = {
+          id: Date.now().toString(),
+          name,
+          total_days: days,
+          start_date: date,
+          checklist: {}, // Scalable date-based map
+          journal: {},
+          created_at: new Date().toISOString()
+        };
+        plans.unshift(newPlan);
+        savePlans();
+        renderPlans();
+        closeModal(planModal);
+        showToast(dict.toastPlanCreated);
+        btn.disabled = false;
+        window.openChecklist(newPlan.id);
+      }, 200);
+    });
+
+    // ====== Rename Plan ======
+    const renameModal = document.getElementById('renameModal');
+    window.promptRename = function(planId) {
+      const plan = plans.find(p => p.id === planId);
+      if (!plan) return;
+      planIdToRename = planId;
+      document.getElementById('renameInput').value = plan.name;
+      openModal(renameModal);
+      document.getElementById('renameInput').focus();
+      document.getElementById('renameInput').select();
+    };
+
+    document.getElementById('cancelRenameBtn').addEventListener('click', () => closeModal(renameModal));
+    renameModal.addEventListener('click', (e) => { if (e.target === renameModal) closeModal(renameModal); });
+
+    document.getElementById('saveRenameBtn').addEventListener('click', () => {
+      const dict = t();
+      const newName = document.getElementById('renameInput').value.trim();
+      if (!newName) {
+        alert(dict.alertEmptyName);
+        return;
+      }
+      const plan = plans.find(p => p.id === planIdToRename);
+      if (plan) {
+        plan.name = newName;
+        savePlans();
+        renderPlans();
+        if (currentPlanId === planIdToRename) {
+          document.getElementById('checklistTitle').textContent = newName;
+        }
+        showToast(dict.toastNameChanged);
+      }
+      closeModal(renameModal);
+    });
+
+    // ====== Delete Plan ======
+    const deleteModal = document.getElementById('deleteModal');
+    window.promptDelete = function(planId) {
+      const plan = plans.find(p => p.id === planId);
+      if (!plan) return;
+      planIdToDelete = planId;
+      document.getElementById('deleteMsg').innerHTML = t().deleteMsg(escapeHtml(plan.name));
+      openModal(deleteModal);
+    };
+
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => closeModal(deleteModal));
+    deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeModal(deleteModal); });
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      plans = plans.filter(p => p.id !== planIdToDelete);
+      savePlans();
+      renderPlans();
+      if (currentPlanId === planIdToDelete) {
+        closeModal(document.getElementById('checklistModal'));
+        currentPlanId = null;
+      }
+      closeModal(deleteModal);
+      showToast(t().toastPlanDeleted);
+    });
+
+    // ====== Checklist Modal & Date Navigation ======
+    const checklistModal = document.getElementById('checklistModal');
+
+    window.openChecklist = function(planId) {
+      const plan = plans.find(p => p.id === planId);
+      if (!plan) return;
+
+      autoSaveCurrentJournal();
+      currentPlanId = plan.id;
+
+      // Automatically determine active date
+      const todayStr = getLocalDateStr();
+      const start = plan.start_date;
+      const end = addDays(start, plan.total_days - 1);
+
+      if (todayStr < start) {
+        selectedDateStr = start;
+      } else if (todayStr > end) {
+        selectedDateStr = end;
+      } else {
+        selectedDateStr = todayStr;
+      }
+
+      document.getElementById('checklistTitle').textContent = plan.name;
+      const jumpInput = document.getElementById('jumpDateInput');
+      jumpInput.min = start;
+      jumpInput.max = end;
+      jumpInput.value = selectedDateStr;
+
+      openModal(checklistModal);
+      renderChecklistUI(plan);
+    };
+
+    function autoSaveCurrentJournal() {
+      if (!currentPlanId || !selectedDateStr) return;
+      const plan = plans.find(p => p.id === currentPlanId);
+      if (!plan) return;
+      const text = document.getElementById('journalInput').value;
+      if (!plan.journal) plan.journal = {};
+      plan.journal[selectedDateStr] = text;
+      savePlans();
+    }
+
+    // Jump to Today
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      autoSaveCurrentJournal();
+      const plan = plans.find(p => p.id === currentPlanId);
+      if (!plan) return;
+      const todayStr = getLocalDateStr();
+      const start = plan.start_date;
+      const end = addDays(start, plan.total_days - 1);
+
+      if (todayStr < start) selectedDateStr = start;
+      else if (todayStr > end) selectedDateStr = end;
+      else selectedDateStr = todayStr;
+
+      document.getElementById('jumpDateInput').value = selectedDateStr;
+      renderChecklistUI(plan);
+      showToast(t().toastTodayJump);
+    });
+
+    // Previous Day Button
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      autoSaveCurrentJournal();
+      const plan = plans.find(p => p.id === currentPlanId);
+      if (!plan) return;
+      if (selectedDateStr > plan.start_date) {
+        selectedDateStr = addDays(selectedDateStr, -1);
+        document.getElementById('jumpDateInput').value = selectedDateStr;
+        renderChecklistUI(plan);
+      }
+    });
+
+    // Next Day Button
+    document.getElementById('nextDayBtn').addEventListener('click', () => {
+      autoSaveCurrentJournal();
+      const plan = plans.find(p => p.id === currentPlanId);
+      if (!plan) return;
+      const end = addDays(plan.start_date, plan.total_days - 1);
+      if (selectedDateStr < end) {
+        selectedDateStr = addDays(selectedDateStr, 1);
+        document.getElementById('jumpDateInput').value = selectedDateStr;
+        renderChecklistUI(plan);
+      }
+    });
+
+    // Date Picker Jump
+    document.getElementById('jumpDateInput').addEventListener('change', (e) => {
+      const chosenDate = e.target.value;
+      const plan = plans.find(p => p.id === currentPlanId);
+      if (!plan || !chosenDate) return;
+      const start = plan.start_date;
+      const end = addDays(start, plan.total_days - 1);
+
+      if (chosenDate < start || chosenDate > end) {
+        alert(t().alertDateRange(formatDate(start), formatDate(end)));
+        return;
+      }
+      autoSaveCurrentJournal();
+      selectedDateStr = chosenDate;
+      renderChecklistUI(plan);
+    });
+
+    function renderChecklistUI(plan) {
+      const dict = t();
+      const start = plan.start_date;
+      const end = addDays(start, plan.total_days - 1);
+      const todayStr = getLocalDateStr();
+
+      // Day index from start date (1-based)
+      const dayNum = diffDays(start, selectedDateStr) + 1;
+
+      // Update date header display
+      let statusBadge = '';
+      if (selectedDateStr === todayStr) {
+        statusBadge = ` ${dict.dayBadgeToday}`;
+      } else if (selectedDateStr < todayStr) {
+        statusBadge = ` ${dict.dayBadgePast}`;
+      } else {
+        statusBadge = ` ${dict.dayBadgeFuture}`;
+      }
+      document.getElementById('selectedDateDisplay').textContent = `${dict.dayLabel(dayNum.toLocaleString(currentLang === 'hi' ? 'hi-IN' : 'en-US'))} · ${formatDate(selectedDateStr)} ${statusBadge}`;
+
+      // Lock banner logic
+      const banner = document.getElementById('lockStatusBanner');
+      const bannerText = document.getElementById('lockStatusText');
+
+      if (todayStr < start) {
+        banner.style.display = 'block';
+        bannerText.textContent = dict.lockedPreStart(formatDate(start));
+      } else if (selectedDateStr > todayStr) {
+        banner.style.display = 'block';
+        bannerText.textContent = dict.lockedFuture;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      // Prev/Next button states
+      document.getElementById('prevDayBtn').disabled = (selectedDateStr <= start);
+      document.getElementById('nextDayBtn').disabled = (selectedDateStr >= end);
+
+      renderRules(plan);
+      renderJournal(plan);
+      updateProgress(plan);
+    }
+
+    function renderRules(plan) {
+      const container = document.getElementById('rulesContainer');
+      const dict = t();
+      const checklist = plan.checklist || {};
+      const dayObj = checklist[selectedDateStr] || {};
+      const todayStr = getLocalDateStr();
+      const start = plan.start_date;
+
+      // Lock future days or plans that haven't started yet
+      const isLocked = (selectedDateStr > todayStr) || (todayStr < start);
+
+      container.innerHTML = '';
+      dict.rules.forEach(rule => {
+        const isChecked = Boolean(dayObj[rule.id]);
+        const card = document.createElement('div');
+        card.className = 'rule-card' + (isChecked ? ' checked' : '') + (isLocked ? ' disabled' : ' clickable');
+        card.innerHTML = `
+          <div class="rule-checkbox ${isChecked ? 'checked' : ''}">${isChecked ? '✓' : ''}</div>
+          <div class="rule-info">
+            <strong>${rule.label}</strong>
+            <p>${rule.desc}</p>
+          </div>
+        `;
+        if (!isLocked) {
+          card.onclick = () => toggleRule(plan, rule.id);
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function toggleRule(plan, ruleId) {
+      const todayStr = getLocalDateStr();
+      if (selectedDateStr > todayStr) {
+        alert(t().alertFutureLock);
+        return;
+      }
+      if (!plan.checklist) plan.checklist = {};
+      if (!plan.checklist[selectedDateStr]) plan.checklist[selectedDateStr] = {};
+
+      plan.checklist[selectedDateStr][ruleId] = !plan.checklist[selectedDateStr][ruleId];
+      savePlans();
+      renderPlans();
+      renderRules(plan);
+      updateProgress(plan);
+      showToast(t().toastSaved);
+    }
+
+    function renderJournal(plan) {
+      const textarea = document.getElementById('journalInput');
+      const journal = plan.journal || {};
+      textarea.value = journal[selectedDateStr] || '';
+
+      const promptsContainer = document.getElementById('journalPrompts');
+      promptsContainer.innerHTML = '';
+      t().prompts.forEach(prompt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = prompt;
+        btn.style.cssText = 'padding:0.35rem 0.75rem; border:1px solid var(--border-color); border-radius:6px; background:var(--cream); color:var(--deep-blue); cursor:pointer; font-size:0.85rem;';
+        btn.onclick = () => {
+          const current = textarea.value.trim();
+          textarea.value = current ? current + '\n' + prompt : prompt;
+          textarea.focus();
+        };
+        promptsContainer.appendChild(btn);
+      });
+    }
+
+    document.getElementById('saveJournalBtn').addEventListener('click', () => {
+      const todayStr = getLocalDateStr();
+      if (selectedDateStr > todayStr) {
+        alert(t().alertFutureLock);
+        return;
+      }
+      autoSaveCurrentJournal();
+      renderPlans();
+      showToast(t().toastJournalSaved);
+    });
+
+    document.getElementById('closeChecklistBtn').addEventListener('click', () => {
+      autoSaveCurrentJournal();
+      closeModal(checklistModal);
+      currentPlanId = null;
+      renderPlans();
+    });
+
+    checklistModal.addEventListener('click', (e) => {
+      if (e.target === checklistModal) {
+        autoSaveCurrentJournal();
+        closeModal(checklistModal);
+        currentPlanId = null;
+        renderPlans();
+      }
+    });
+
+    function updateProgress(plan) {
+      const total = plan.total_days;
+      const start = plan.start_date;
+      const todayStr = getLocalDateStr();
+      const checklist = plan.checklist || {};
+      const dict = t();
+
+      let completedCount = 0;
+      Object.keys(checklist).forEach(dStr => {
+        if (dStr <= todayStr && dStr >= start) {
+          const dayObj = checklist[dStr];
+          if (dayObj && dict.rules.every(r => Boolean(dayObj[r.id]))) {
+            completedCount++;
+          }
+        }
+      });
+
+      const percentage = total > 0 ? Math.min(100, Math.round((completedCount / total) * 100)) : 0;
+      document.getElementById('progressText').textContent = dict.progressText(completedCount, total.toLocaleString(currentLang === 'hi' ? 'hi-IN' : 'en-US'));
+      document.getElementById('percentageText').textContent = `${percentage}%`;
+      document.getElementById('progressFill').style.width = `${percentage}%`;
+    }
+
+    // ====== Theme Management ======
+    const themeBtn = document.getElementById('themeBtn');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('bsm_dark_mode');
+
+    function applyTheme(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeBtnText').textContent = isDark ? t().light : t().dark;
+      themeBtn.innerHTML = isDark ? `☀️ <span id="themeBtnText">${t().light}</span>` : `🌙 <span id="themeBtnText">${t().dark}</span>`;
+    }
+
+    if (savedTheme !== null) {
+      applyTheme(savedTheme === 'true');
+    } else {
+      applyTheme(prefersDark);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const newTheme = !isDark;
+      localStorage.setItem('bsm_dark_mode', newTheme.toString());
+      applyTheme(newTheme);
+    });
+
+    // ====== Initial Load ======
+    updateLanguageUI();
+  </script>
+</body>
+</html>
